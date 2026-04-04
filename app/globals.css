@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+* {
+  font-family: inter;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* MARIO DEV BRAND COLORS */
+  --color-primary: #F97316; 
+  --color-primary-dark: #EA580C;
+  --color-primary-light: #FDBA74;
+
+  /* Planet Charcoal from Logo */
+  --color-background-light: #FFFFFF;
+  --color-background-dark: #1A2026; 
+  
+  /* Surface colors for cards */
+  --color-surface-dark: #262F38;
+  --color-surface-dark-lighter: #334155;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar using Brand Orange */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #F97316; }
+
+html.dark ::-webkit-scrollbar-track { background: #1A2026; }
+html.dark ::-webkit-scrollbar-thumb { background: #334155; }
+
+.glass-nav {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
