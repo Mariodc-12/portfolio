@@ -31,7 +31,7 @@ const Work = () => {
                         whileInView={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.6 }}
                         viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary text-slate-700 dark:text-white hover:text-primary font-bold transition-all" href="https://github.com/Vincentobi" target='_blank' rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary text-slate-700 dark:text-white hover:text-primary font-bold transition-all" href="https://github.com/Mariodc-12" target='_blank' rel="noopener noreferrer"
                     >
                         View GitHub <IconMapper iconName="arrow_outward" />
                     </motion.a>
@@ -87,7 +87,7 @@ const Work = () => {
                     ))}
                 </motion.div>
                 <div className="mt-16 text-center">
-                    <a className="inline-flex items-center gap-2 text-slate-500 hover:text-primary transition-colors font-medium" href="https://github.com/Vincentobi" target="_blank" rel="noopener noreferrer">
+                    <a className="inline-flex items-center gap-2 text-slate-500 hover:text-primary transition-colors font-medium" href="https://github.com/Mariodc-12" target="_blank" rel="noopener noreferrer">
                         See all projects on GitHub <IconMapper iconName="arrow_forward" className="text-sm" />
                     </a>
                 </div>

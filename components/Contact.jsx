@@ -86,7 +86,7 @@ const Contact = () => {
                                 <div>
                                     <p className="text-sm font-medium text-slate-500 dark:text-slate-400 mb-1">Follow Me</p>
                                     <div className="flex gap-4">
-                                        <a className="text-slate-400 hover:text-primary transition-colors font-semibold" href="www.linkedin.com/in/obiora-vincent-542900226" target='_blank'>LinkedIn</a>
+                                        <a className="text-slate-400 hover:text-primary transition-colors font-semibold" href="https://www.linkedin.com/in/victor-okoh-58b42a277" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                                         <a className="text-slate-400 hover:text-primary transition-colors font-semibold" href="https://github.com/Mariodc-12" target="_blank">GitHub</a>
                                         <a className="text-slate-400 hover:text-primary transition-colors font-semibold" href="https://x.com/VectorWrld" target="_blank">Twitter</a>
                                     </div>
@@ -105,20 +105,20 @@ const Contact = () => {
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium text-slate-700 dark:text-slate-300" htmlFor="name">Name</label>
-                                    <input className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-slate-900 dark:text-white" id="name" name="name" placeholder="John Doe" type="text" />
+                                    <input className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-slate-900 dark:text-white" id="name" name="name" required placeholder="John Doe" type="text" />
                                 </div>
                                 <div className="space-y-2">
                                     <label className="text-sm font-medium text-slate-700 dark:text-slate-300" htmlFor="email">Email</label>
-                                    <input className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-slate-900 dark:text-white" id="email" name="email" placeholder="john@example.com" type="email" />
+                                    <input className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-slate-900 dark:text-white" id="email" name="email" required placeholder="john@example.com" type="email" />
                                 </div>
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-medium text-slate-700 dark:text-slate-300" htmlFor="subject">Subject</label>
-                                <input className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-slate-900 dark:text-white" id="subject" name="subject" placeholder="Project Inquiry" type="text" />
+                                <input className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-slate-900 dark:text-white" id="subject" name="subject" required placeholder="Project Inquiry" type="text" />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-medium text-slate-700 dark:text-slate-300" htmlFor="message">Message</label>
-                                <textarea className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-slate-900 dark:text-white resize-none" id="message" name="message" placeholder="Tell me about your project..." rows="4"></textarea>
+                                <textarea className="w-full px-4 py-3 rounded-lg bg-slate-50 dark:bg-background-dark border border-slate-200 dark:border-slate-600 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-slate-900 dark:text-white resize-none" id="message" name="message" required placeholder="Tell me about your project..." rows="4"></textarea>
                             </div>
                             <button
                                 disabled={loading}

@@ -24,7 +24,7 @@ const Hero = () => {
                             className="inline-flex items-center justify-center lg:justify-start gap-2 text-primary font-semibold tracking-wide uppercase text-sm"
                         >
                             <span className="w-8 h-[2px] bg-primary"></span>
-                            Frontend Developer | Computer Engineering Graduate
+                            Fullstack Developer | Computer Engineering Graduate
                         </motion.div>
                         <motion.h1
                             initial={{ opacity: 0, y: 20 }}

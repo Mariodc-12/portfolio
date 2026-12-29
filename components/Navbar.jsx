@@ -70,7 +70,7 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                         </button>
                         
                         {/* Changed: bg-primary uses the Rocket Orange (#F97316) */}
-                        <a className="hidden sm:flex items-center justify-center h-9 px-4 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold transition-all shadow-lg shadow-primary/20" href="#">
+                        <a className="hidden sm:flex items-center justify-center h-9 px-4 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-bold transition-all shadow-lg shadow-primary/20" href="/Okoh-Victor-CV.pdf" target="_blank" rel="noopener noreferrer">
                             Resume
                         </a>
 
@@ -94,6 +94,11 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                         </a>
                     </li>
                 ))}
+                <li>
+                    <a className='text-lg font-medium text-primary' onClick={closeMenu} href="/Okoh-Victor-CV.pdf" target="_blank" rel="noopener noreferrer">
+                        Resume
+                    </a>
+                </li>
             </ul>
         </motion.nav>
     )

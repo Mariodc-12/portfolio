@@ -10,10 +10,8 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
-    setIsMounted(true);
     const savedTheme = localStorage.getItem('theme');
     const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
@@ -31,11 +29,6 @@ export default function Home() {
       localStorage.setItem('theme', 'light');
     }
   }, [isDarkMode]);
-
-  // Prevent server-side render flicker
-  if (!isMounted) {
-    return <div className="min-h-screen bg-white dark:bg-[#1A2026]" />;
-  }
 
   return (
     <main className="bg-white dark:bg-background-dark min-h-screen transition-colors duration-300">

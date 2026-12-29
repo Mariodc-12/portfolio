@@ -33,7 +33,10 @@ import kellz from "./kellz.jpg";
 import cee_pic from "./cee_pic.jpg";
 import senoj_pic from "./senoj_pic.png";
 import fresh from "./fresh.jpg";
-import agri_flow from "./agri-flow.png"; 
+import agri_flow from "./agri-flow.png";
+import cdssync from "./cdssync.png";
+import lyf from "./lyf.png";
+import aurelia from "./aurelia.png";
 
 // 1. THE ASSETS OBJECT
 export const assets = {
@@ -70,7 +73,10 @@ export const assets = {
     cee_pic,
     senoj_pic,
     fresh,
-    agri_flow
+    agri_flow,
+    cdssync,
+    lyf,
+    aurelia
 };
 
 // 2. THE ABOUT DATA (Ensure 'export' keyword is present)
@@ -89,12 +95,12 @@ export const skillsData = [
     {
         code_icon: desktop_mac,
         title: "Frontend",
-        skills: ["HTML", "CSS", "JavaScript", "React", "TypeScript", "Tailwind CSS"],
+        skills: ["HTML", "CSS", "JavaScript", "React", "Next.js", "React Native", "TypeScript", "Tailwind CSS"],
     },
     {
         code_icon: database,
         title: "Backend",
-        skills: ["Node.js", "Express.js", "EJS", "MongoDB", "PostgreSQL", "MySQL"],
+        skills: ["Node.js", "Express.js", "NestJS", "PHP", "Prisma", "Supabase", "EJS", "MongoDB", "PostgreSQL", "MySQL"],
     },
     {
         code_icon: build,
@@ -106,6 +112,39 @@ export const skillsData = [
 // 4. PROJECT DATA
 export const projectData = [
     {
+        img: agri_flow,
+        type: "Agri-Tech / Marketplace",
+        year: "2026",
+        title: "AgriFlow",
+        para: "A produce marketplace connecting Nigerian farmers directly with buyers, with farmer ID verification and escrow payments. Built with NestJS, Prisma, PostgreSQL and React Native (Expo).",
+        buttons: [
+            { text: "Live Site", link: "https://agriflow-web-rust.vercel.app/", variant: "Primary", icon: "visibility" },
+            { text: "GitHub", link: "https://github.com/Mariodc-12/Agri-flow", variant: "Outline", icon: "code" },
+        ],
+    },
+    {
+        img: cdssync,
+        type: "Civic Tech / Attendance",
+        year: "2026",
+        title: "CDSSync",
+        para: "Location-verified attendance for NYSC CDS groups, with GPS check-in, queue numbers and admin reports. Built with Next.js and Supabase.",
+        buttons: [
+            { text: "Live Site", link: "https://cdssync.vercel.app/", variant: "Primary", icon: "visibility" },
+            { text: "GitHub", link: "https://github.com/Mariodc-12/cdssync", variant: "Outline", icon: "code" },
+        ],
+    },
+    {
+        img: lyf,
+        type: "Events / Marketplace",
+        year: "2026",
+        title: "Lyf",
+        para: "An event marketplace with a budget wizard, vendor discovery, booking and Paystack deposits. Built with React, Express and PostgreSQL.",
+        buttons: [
+            { text: "Live Site", link: "https://lyf-six-beta.vercel.app/", variant: "Primary", icon: "visibility" },
+            { text: "GitHub", link: "https://github.com/Mariodc-12/Lyf", variant: "Outline", icon: "code" },
+        ],
+    },
+    {
         img: cee_pic,
         type: "Engineering / Education",
         year: "2026",
@@ -113,7 +152,7 @@ export const projectData = [
         para: "Official digital gallery for the ESUT CEE Class of 2025. A permanent archive for the memories shared during our Final Year Brother (FYB) week.",
         buttons: [
             { text: "Live Site", link: "https://cee2025.netlify.app/", variant: "Primary", icon: "visibility" },
-            { text: "GitHub", link: "https://github.com/Mariodc-12/CEE-PROJECT", variant: "Outline", icon: "code" },
+            { text: "GitHub", link: "https://github.com/Mariodc-12/cee2025-", variant: "Outline", icon: "code" },
         ],
     },
     {
@@ -125,17 +164,6 @@ export const projectData = [
         buttons: [
             { text: "Live Site", link: "https://sylviastudio.netlify.app", variant: "Primary", icon: "visibility" },
             { text: "GitHub", link: "https://github.com/Mariodc-12/SYLVIASTUDIOS", variant: "Outline", icon: "code" },
-        ],
-    },
-    {
-        img: agri_flow,
-        type: "Agri-Tech / Logistics",
-        year: "2026",
-        title: "AgriFlow",
-        para: "A full-stack farm-to-market logistics platform built with NestJS and React Native, streamlining supply chain management for local farmers.",
-        buttons: [
-            { text: "Live Site", link: "https://agriflow-app.vercel.app/", variant: "Primary", icon: "visibility" },
-            { text: "GitHub", link: "https://github.com/Mariodc-12/AgriFlow", variant: "Outline", icon: "code" },
         ],
     },
     {
@@ -169,6 +197,17 @@ export const projectData = [
         buttons: [
             { text: "Live Site", link: "https://fresh-heat-kitchen.netlify.app", variant: "Primary", icon: "visibility" },
             { text: "GitHub", link: "https://github.com/Mariodc-12/FreshEat-Kitchen", variant: "Outline", icon: "code" },
+        ],
+    },
+    {
+        img: aurelia,
+        type: "Real Estate / Concept",
+        year: "2026",
+        title: "Aurelia Estates",
+        para: "A concept real estate website with property filters and saved listings, using fictional sample data. Built with Next.js.",
+        buttons: [
+            { text: "Live Site", link: "https://aurelia-estates-gray.vercel.app/", variant: "Primary", icon: "visibility" },
+            { text: "GitHub", link: "https://github.com/Mariodc-12/aurelia-estates", variant: "Outline", icon: "code" },
         ],
     },
 ];
