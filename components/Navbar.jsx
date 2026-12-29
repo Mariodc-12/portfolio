@@ -36,7 +36,6 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
     }, [])
 
     // Hydration-safe asset selection
-    const logoSrc = mounted ? (isDarkMode ? assets.logo_dark : assets.logo_light) : assets.logo_light;
     const themeIcon = mounted ? (isDarkMode ? assets.sun_icon : assets.moon_icon) : assets.moon_icon;
     const menuIcon = mounted ? (isDarkMode ? assets.menu_white : assets.menu_black) : assets.menu_black;
     const closeIcon = mounted ? (isDarkMode ? assets.close_white : assets.close_black) : assets.close_black;
@@ -57,7 +56,10 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                 <div className="flex justify-between items-center h-16">
                     <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         {/* Changed: Increased size to w-14 (56px) for logo clarity */}
-                        <Image src={logoSrc} alt="logo" width={56} height={56} className='w-14 object-contain mr-14' priority />
+                        <Image src={assets.logo_mark} alt="" width={40} height={40} className='w-10 h-10 object-contain' priority />
+                        <span className="font-display text-xl font-extrabold tracking-tight whitespace-nowrap text-slate-900 dark:text-white">
+                            mario <span className="text-primary">dev</span>
+                        </span>
                     </div>
                     
                     <div className="hidden md:flex items-center gap-8">

@@ -15,6 +15,7 @@ import mongodb from "./mongodb.png";
 import moon_icon from "./moon_icon.png";
 import logo_light from "./logo_light.png";
 import logo_dark from "./logo_dark.png";
+import logo_mark from "./logo_mark.png";
 import project_icon_dark from "./project-icon-dark.png";
 import project_icon from "./project-icon.png";
 import sun_icon from "./sun_icon.png";
@@ -57,6 +58,7 @@ export const assets = {
     moon_icon,
     logo_light,
     logo_dark,
+    logo_mark,
     project_icon_dark,
     project_icon,
     sun_icon,
@@ -162,6 +164,18 @@ export const projectData = [
         ],
     },
     {
+        img: aurelia,
+        type: "Real Estate / Concept",
+        year: "2026",
+        title: "Aurelia Estates",
+        category: "Concepts",
+        para: "A concept real estate website with property filters and saved listings, using fictional sample data. Built with Next.js.",
+        buttons: [
+            { text: "Live Site", link: "https://aurelia-estates-gray.vercel.app/", variant: "Primary", icon: "visibility" },
+            { text: "GitHub", link: "https://github.com/Mariodc-12/aurelia-estates", variant: "Outline", icon: "code" },
+        ],
+    },
+    {
         img: cee_pic,
         type: "Engineering / Education",
         year: "2026",
@@ -219,18 +233,6 @@ export const projectData = [
         buttons: [
             { text: "Live Site", link: "https://fresh-heat-kitchen.netlify.app", variant: "Primary", icon: "visibility" },
             { text: "GitHub", link: "https://github.com/Mariodc-12/FreshEat-Kitchen", variant: "Outline", icon: "code" },
-        ],
-    },
-    {
-        img: aurelia,
-        type: "Real Estate / Concept",
-        year: "2026",
-        title: "Aurelia Estates",
-        category: "Concepts",
-        para: "A concept real estate website with property filters and saved listings, using fictional sample data. Built with Next.js.",
-        buttons: [
-            { text: "Live Site", link: "https://aurelia-estates-gray.vercel.app/", variant: "Primary", icon: "visibility" },
-            { text: "GitHub", link: "https://github.com/Mariodc-12/aurelia-estates", variant: "Outline", icon: "code" },
         ],
     },
 ];
