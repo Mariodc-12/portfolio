@@ -1,18 +1,9 @@
-import React, { useState } from 'react'
-import Image from 'next/image'
-import { projectData } from '@/assets/assets'
+import React from 'react'
+import { motion } from 'motion/react'
 import ButtonBlue from './ButtonBlue'
 import ButtonWhite from './ButtonWhite'
-import IconMapper from './IconMapper'
-
-const liveNow = ['AgriFlow', 'CDSSync', 'Lyf', 'Citadel of Trained Professionals']
-    .map((title) => projectData.find((p) => p.title === title))
-    .filter(Boolean)
 
 const Hero = () => {
-    const [active, setActive] = useState(0)
-    const project = liveNow[active]
-
     return (
         <section id="home" className="bg-background-light dark:bg-background-dark pt-28 pb-20 lg:pt-36 lg:pb-28">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center">
@@ -32,24 +23,29 @@ const Hero = () => {
                     </div>
                 </div>
 
-                <div>
-                    <a href={project.buttons[0].link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live site`}
-                        className="block relative aspect-16/10 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
-                        <Image src={project.img} alt={`${project.title} cover`} fill priority sizes="(min-width: 1024px) 45vw, 100vw" className="object-cover" />
-                    </a>
-                    <ul className="mt-4 grid sm:grid-cols-2 gap-x-6" aria-label="Live products">
-                        {liveNow.map((item, i) => (
-                            <li key={item.title}>
-                                <button type="button" aria-pressed={i === active}
-                                    onClick={() => setActive(i)} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)}
-                                    className={`w-full flex items-center justify-between gap-3 py-3 text-left text-sm font-semibold border-t-2 cursor-pointer transition-colors ${i === active ? 'border-primary text-slate-900 dark:text-white' : 'border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400'}`}>
-                                    <span className="truncate">{item.title}</span>
-                                    <IconMapper iconName="arrow_outward" className="shrink-0" />
-                                </button>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                    <motion.div
+                        initial={{ opacity: 0, x: 50 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
+                        className="flex-1 relative w-full max-w-[500px] lg:max-w-full"
+                    >
+                        <div className="relative z-10 p-4 bg-surface/90 backdrop-blur rounded-lg border border-slate-700 shadow-xl">
+                            <div className="absolute inset-0 bg-linear-to-tr from-primary/20 to-transparent opacity-60"></div>
+                            <div className="flex gap-1.5 mb-3">
+                                <div className="w-2.5 h-2.5 rounded-full bg-red-500"></div>
+                                <div className="w-2.5 h-2.5 rounded-full bg-yellow-500"></div>
+                                <div className="w-2.5 h-2.5 rounded-full bg-green-500"></div>
+                            </div>
+                            <div className="space-y-1 font-mono text-xs text-slate-300">
+                                <p><span className="text-primary">const</span> developer = {'{'}</p>
+                                <p className="pl-4">name: <span className="text-green-400">&apos;Mario&apos;</span>,</p>
+                                <p className="pl-4">role: <span className="text-green-400">&apos;Fullstack Dev&apos;</span>,</p>
+                                <p className="pl-4">status: <span className="text-blue-400">true</span></p>
+                                <p>{'}'}</p>
+                            </div>
+                        </div>
+                        <div className="absolute -top-4 -right-4 w-full h-full rounded-2xl border-2 border-primary/30 -z-10 hidden sm:block"></div>
+                    </motion.div>
             </div>
         </section>
     )
