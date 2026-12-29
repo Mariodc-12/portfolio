@@ -8,6 +8,8 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
     const [isScroll, setIsScroll] = useState(false)
     const [mounted, setMounted] = useState(false)
     const sideMenuRef = useRef(null)
+    const [active, setActive] = useState('home')
+    const [progress, setProgress] = useState(0)
 
     const openMenu = () => {
         if (sideMenuRef.current) sideMenuRef.current.style.transform = 'translateX(-16rem)'
@@ -21,6 +23,12 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
         setMounted(true)
         const onScroll = () => {
             setIsScroll(window.scrollY > 50)
+            const max = document.documentElement.scrollHeight - window.innerHeight
+            setProgress(max > 0 ? window.scrollY / max : 0)
+            const current = [...document.querySelectorAll('section[id]')]
+                .filter((s) => s.getBoundingClientRect().top <= window.innerHeight * 0.4)
+                .pop()
+            setActive(current ? current.id : 'home')
         }
         window.addEventListener('scroll', onScroll)
         onScroll()
@@ -56,7 +64,8 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                         {['Home', 'About', 'Skills', 'Work', 'Contact'].map((item) => (
                             <a 
                                 key={item}
-                                className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" 
+                                className={`text-sm font-medium hover:text-primary transition-colors ${active === item.toLowerCase() ? 'text-primary' : 'text-slate-600 dark:text-slate-300'}`}
+                                aria-current={active === item.toLowerCase() ? 'true' : undefined}
                                 href={`#${item.toLowerCase()}`}
                             >
                                 {item}
@@ -80,6 +89,8 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
                     </div>
                 </div>
             </div>
+
+            <div aria-hidden="true" className="h-0.5 bg-primary origin-left" style={{ transform: `scaleX(${progress})` }} />
 
             {/* Mobile Menu */}
             {/* Changed: bg-white and dark:bg-surface-dark for a clean mobile look */}

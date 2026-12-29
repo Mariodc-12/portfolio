@@ -1,94 +1,62 @@
-import React from 'react'
+import React, { useState } from 'react'
+import Image from 'next/image'
 import { projectData } from '../assets/assets'
-import ButtonBlue from './ButtonBlue'
-import ButtonWhite from './ButtonWhite'
-import { motion } from 'motion/react'
 import IconMapper from './IconMapper'
 
+const filters = ['All', 'Apps', 'Websites', 'Concepts']
+
 const Work = () => {
+    const [filter, setFilter] = useState('All')
+    const projects = filter === 'All' ? projectData : projectData.filter((p) => p.category === filter)
+
     return (
-        <section className="py-24 bg-white dark:bg-[#15202b] relative overflow-hidden" id="work">
-            <div className="absolute inset-0 bg-slate-50 dark:bg-background-dark skew-y-1 transform origin-bottom-left -z-10 h-full"></div>
+        <section id="work" className="py-24 bg-slate-50 dark:bg-[#15202b]">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-                    <motion.div
-                        initial={{ opacity: 0, x: -50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6 }}
-                        viewport={{ once: true }}
-                        className="max-w-xl"
-                    >
-                        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wide mb-4">
-                            My Portfolio
-                        </div>
-                        <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-4">Featured Projects</h2>
-                        <p className="text-lg text-slate-600 dark:text-slate-400">
-                            A curated selection of my work where I solve real-world problems. Each project represents a unique challenge and solution.
-                        </p>
-                    </motion.div>
-                    <motion.a
-                        initial={{ opacity: 0, x: 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.6 }}
-                        viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border-2 border-slate-200 dark:border-slate-700 hover:border-primary dark:hover:border-primary text-slate-700 dark:text-white hover:text-primary font-bold transition-all" href="https://github.com/Mariodc-12" target='_blank' rel="noopener noreferrer"
-                    >
-                        View GitHub <IconMapper iconName="arrow_outward" />
-                    </motion.a>
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white">Featured projects</h2>
+                        <p className="mt-3 max-w-xl text-lg text-slate-600 dark:text-slate-400">Open any of them and try it.</p>
+                    </div>
+                    <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+                        {filters.map((name) => (
+                            <button key={name} type="button" aria-pressed={filter === name} onClick={() => setFilter(name)}
+                                className={`px-4 py-2 rounded-full text-sm font-semibold border cursor-pointer transition-colors ${filter === name ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white' : 'border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-primary'}`}>
+                                {name}
+                            </button>
+                        ))}
+                    </div>
                 </div>
-                <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true }}
-                    variants={{
-                        visible: { transition: { staggerChildren: 0.3 } }
-                    }}
-                    className="flex flex-col gap-20"
-                >
-                    {projectData.map((project, index) => (
-                        <motion.article
-                            key={index}
-                            variants={{
-                                hidden: { opacity: 0, y: 40 },
-                                visible: { opacity: 1, y: 0, transition: { duration: 0.8 } }
-                            }}
-                            className="group relative grid lg:grid-cols-2 gap-8 lg:gap-16 items-center"
-                        >
-                            <div className={`relative rounded-2xl overflow-hidden shadow-2xl bg-slate-200 dark:bg-surface-dark aspect-16/10 border border-slate-200 dark:border-slate-700 group-hover:border-primary/50 transition-colors duration-500 ${index % 2 === 1 ? 'lg:order-2' : ''}`}>
-                                <div className="absolute inset-0 bg-linear-to-tr from-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity z-10 pointer-events-none"></div>
-                                <div className="w-full h-full bg-cover bg-center transform group-hover:scale-105 transition-transform duration-700" style={{ backgroundImage: `url(${project.img.src})` }}>
+
+                <div className="grid md:grid-cols-2 gap-x-8 gap-y-14">
+                    {projects.map((project, index) => {
+                        const featured = index === 0
+                        return (
+                            <article key={project.title} className={`group ${featured ? 'md:col-span-2 grid lg:grid-cols-[1.5fr_1fr] gap-6 lg:gap-10 items-center' : ''}`}>
+                                <a href={project.buttons[0].link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} live site`}
+                                    className="block relative aspect-16/10 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
+                                    <Image src={project.img} alt={`${project.title} preview`} fill sizes={featured ? '(min-width: 1024px) 60vw, 100vw' : '(min-width: 768px) 50vw, 100vw'} className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                                </a>
+                                <div className={featured ? '' : 'mt-5'}>
+                                    <p className="text-sm text-slate-500 dark:text-slate-400">{project.type}, {project.year}</p>
+                                    <h3 className={`mt-1 font-bold text-slate-900 dark:text-white ${featured ? 'text-3xl md:text-4xl' : 'text-2xl'}`}>{project.title}</h3>
+                                    <p className="mt-3 max-w-xl leading-relaxed text-slate-600 dark:text-slate-300">{project.para}</p>
+                                    <div className="mt-4 flex gap-6">
+                                        {project.buttons.map((btn) => (
+                                            <a key={btn.text} href={btn.link} target="_blank" rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white border-b-2 border-primary pb-1 hover:text-primary">
+                                                <IconMapper iconName={btn.icon} /> {btn.text}
+                                            </a>
+                                        ))}
+                                    </div>
                                 </div>
-                            </div>
-                            <div className={`flex flex-col justify-center ${index % 2 === 1 ? 'lg:order-1' : ''}`}>
-                                <div className="flex items-center gap-3 mb-4">
-                                    <span className="text-primary font-bold tracking-wider text-sm uppercase">{project.type}</span>
-                                    <span className="w-1 h-1 rounded-full bg-slate-400"></span>
-                                    <span className="text-slate-500 dark:text-slate-400 text-sm">{project.year}</span>
-                                </div>
-                                <h3 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-primary transition-colors">{project.title}</h3>
-                                <p className="text-lg text-slate-600 dark:text-slate-300 mb-6 leading-relaxed">
-                                    {project.para}
-                                </p>
-                                <div className="flex gap-4">
-                                    {project.buttons.map((btn, btnIndex) => (
-                                        btn.variant === "Blue" ? (
-                                            <ButtonBlue className="group-hover:text-primary cursor-pointer transition-colors" key={btnIndex} href={btn.link}>
-                                                {btn.text} <IconMapper iconName={btn.icon} className="text-lg" />
-                                            </ButtonBlue>
-                                        ) : (
-                                            <ButtonWhite className="group-hover:text-primary cursor-pointer transition-colors" key={btnIndex} href={btn.link}>
-                                                {btn.text} <IconMapper iconName={btn.icon} className="text-lg" />
-                                            </ButtonWhite>
-                                        )
-                                    ))}
-                                </div>
-                            </div>
-                        </motion.article>
-                    ))}
-                </motion.div>
+                            </article>
+                        )
+                    })}
+                </div>
+
                 <div className="mt-16 text-center">
-                    <a className="inline-flex items-center gap-2 text-slate-500 hover:text-primary transition-colors font-medium" href="https://github.com/Mariodc-12" target="_blank" rel="noopener noreferrer">
-                        See all projects on GitHub <IconMapper iconName="arrow_forward" className="text-sm" />
+                    <a className="inline-flex items-center gap-2 font-semibold text-slate-600 dark:text-slate-400 hover:text-primary" href="https://github.com/Mariodc-12" target="_blank" rel="noopener noreferrer">
+                        See all projects on GitHub <IconMapper iconName="arrow_outward" />
                     </a>
                 </div>
             </div>

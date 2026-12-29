@@ -1,13 +1,8 @@
-import { Inter, DM_Serif_Display } from "next/font/google";
+import { Inter, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin"], weight: ["400", "500", "600", "700", "800", "900"]
-});
-
-const serif = DM_Serif_Display({
-  subsets: ["latin"], weight: ["400"]
-});
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-bricolage" });
 
 export const metadata = {
   metadataBase: new URL("https://okohvictor.netlify.app"),
@@ -32,7 +27,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: "try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}" }} />
       </head>
       <body
-        className={`${inter.variable} ${serif.variable} antialiased`}
+        className={`${inter.variable} ${display.variable} font-sans antialiased`}
       >
         {children}
         <ToastContainer />
