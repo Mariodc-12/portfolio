@@ -37,6 +37,7 @@ import agri_flow from "./agri-flow.png";
 import cdssync from "./cdssync.png";
 import lyf from "./lyf.png";
 import aurelia from "./aurelia.png";
+import citadel from "./citadel.png";
 
 // 1. THE ASSETS OBJECT
 export const assets = {
@@ -76,7 +77,8 @@ export const assets = {
     agri_flow,
     cdssync,
     lyf,
-    aurelia
+    aurelia,
+    citadel
 };
 
 // 2. THE ABOUT DATA (Ensure 'export' keyword is present)
@@ -142,6 +144,17 @@ export const projectData = [
         buttons: [
             { text: "Live Site", link: "https://lyf-six-beta.vercel.app/", variant: "Primary", icon: "visibility" },
             { text: "GitHub", link: "https://github.com/Mariodc-12/Lyf", variant: "Outline", icon: "code" },
+        ],
+    },
+    {
+        img: citadel,
+        type: "Education / Training",
+        year: "2026",
+        title: "Citadel of Trained Professionals",
+        para: "Website and portal for a Lagos training and consulting firm, with course registration, payment confirmation, online exams and certificate verification. Built with PHP and MySQL.",
+        buttons: [
+            { text: "Live Site", link: "https://citadelprofessionals.com/", variant: "Primary", icon: "visibility" },
+            { text: "GitHub", link: "https://github.com/Mariodc-12/Citadel-of-professional-", variant: "Outline", icon: "code" },
         ],
     },
     {
