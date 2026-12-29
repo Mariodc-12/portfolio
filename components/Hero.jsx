@@ -8,11 +8,11 @@ const Hero = () => {
         <section id="home" className="bg-background-light dark:bg-background-dark pt-28 pb-20 lg:pt-36 lg:pb-28">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.1fr_1fr] gap-14 items-center">
                 <div>
-                    <p className="text-base font-medium text-slate-600 dark:text-slate-400">
+                    <p className="text-base font-semibold text-primary">
                         Okoh Victor, fullstack developer in Lagos
                     </p>
                     <h1 className="mt-4 text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-[1.02] text-slate-900 dark:text-white">
-                        I build web and mobile products people can use today.
+                        I build <span className="text-transparent bg-clip-text bg-linear-to-r from-primary to-purple-400">web and mobile products</span> people can use today.
                     </h1>
                     <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600 dark:text-slate-400">
                         Marketplaces, portals and business websites, from the database to the interface. Computer engineering graduate with 3+ years, 15+ projects and 10+ clients.
