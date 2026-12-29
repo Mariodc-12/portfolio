@@ -15,6 +15,7 @@ import mongodb from "./mongodb.png";
 import moon_icon from "./moon_icon.png";
 import logo_light from "./logo_light.png";
 import logo_dark from "./logo_dark.png";
+import logo_mark from "./logo_mark.png";
 import project_icon_dark from "./project-icon-dark.png";
 import project_icon from "./project-icon.png";
 import sun_icon from "./sun_icon.png";
@@ -57,6 +58,7 @@ export const assets = {
     moon_icon,
     logo_light,
     logo_dark,
+    logo_mark,
     project_icon_dark,
     project_icon,
     sun_icon,
@@ -118,6 +120,7 @@ export const projectData = [
         type: "Agri-Tech / Marketplace",
         year: "2026",
         title: "AgriFlow",
+        category: "Apps",
         para: "A produce marketplace connecting Nigerian farmers directly with buyers, with farmer ID verification and escrow payments. Built with NestJS, Prisma, PostgreSQL and React Native (Expo).",
         buttons: [
             { text: "Live Site", link: "https://agriflow-web-rust.vercel.app/", variant: "Primary", icon: "visibility" },
@@ -129,6 +132,7 @@ export const projectData = [
         type: "Civic Tech / Attendance",
         year: "2026",
         title: "CDSSync",
+        category: "Apps",
         para: "Location-verified attendance for NYSC CDS groups, with GPS check-in, queue numbers and admin reports. Built with Next.js and Supabase.",
         buttons: [
             { text: "Live Site", link: "https://cdssync.vercel.app/", variant: "Primary", icon: "visibility" },
@@ -140,6 +144,7 @@ export const projectData = [
         type: "Events / Marketplace",
         year: "2026",
         title: "Lyf",
+        category: "Apps",
         para: "An event marketplace with a budget wizard, vendor discovery, booking and Paystack deposits. Built with React, Express and PostgreSQL.",
         buttons: [
             { text: "Live Site", link: "https://lyf-six-beta.vercel.app/", variant: "Primary", icon: "visibility" },
@@ -151,6 +156,7 @@ export const projectData = [
         type: "Education / Training",
         year: "2026",
         title: "Citadel of Trained Professionals",
+        category: "Apps",
         para: "Website and portal for a Lagos training and consulting firm, with course registration, payment confirmation, online exams and certificate verification. Built with PHP and MySQL.",
         buttons: [
             { text: "Live Site", link: "https://citadelprofessionals.com/", variant: "Primary", icon: "visibility" },
@@ -158,10 +164,23 @@ export const projectData = [
         ],
     },
     {
+        img: aurelia,
+        type: "Real Estate / Concept",
+        year: "2026",
+        title: "Aurelia Estates",
+        category: "Concepts",
+        para: "A concept real estate website with property filters and saved listings, using fictional sample data. Built with Next.js.",
+        buttons: [
+            { text: "Live Site", link: "https://aurelia-estates-gray.vercel.app/", variant: "Primary", icon: "visibility" },
+            { text: "GitHub", link: "https://github.com/Mariodc-12/aurelia-estates", variant: "Outline", icon: "code" },
+        ],
+    },
+    {
         img: cee_pic,
         type: "Engineering / Education",
         year: "2026",
         title: "CEE Gallery",
+        category: "Websites",
         para: "Official digital gallery for the ESUT CEE Class of 2025. A permanent archive for the memories shared during our Final Year Brother (FYB) week.",
         buttons: [
             { text: "Live Site", link: "https://cee2025.netlify.app/", variant: "Primary", icon: "visibility" },
@@ -173,6 +192,7 @@ export const projectData = [
         type: "Photography / Creative",
         year: "2025",
         title: "Sylvia Studios",
+        category: "Websites",
         para: "A premium photography portfolio showcasing responsive storytelling and dynamic gallery integration.",
         buttons: [
             { text: "Live Site", link: "https://sylviastudio.netlify.app", variant: "Primary", icon: "visibility" },
@@ -184,6 +204,7 @@ export const projectData = [
         type: "Industrial Equipment",
         year: "2025",
         title: "Kelly Industrial",
+        category: "Websites",
         para: "Specialized showcase platform for industrial machinery, focusing on technical specifications and equipment supply logistics.",
         buttons: [
             { text: "Live Site", link: "https://kelly-industrial-revolution.netlify.app/", variant: "Primary", icon: "visibility" },
@@ -195,6 +216,7 @@ export const projectData = [
         type: "Branding / Printing",
         year: "2025",
         title: "Senoj Concepts",
+        category: "Websites",
         para: "High-performance business site for a printing press agency, emphasizing visual branding and client portfolio management.",
         buttons: [
             { text: "Live Site", link: "https://senojconcepts.netlify.app/", variant: "Primary", icon: "visibility" },
@@ -206,21 +228,11 @@ export const projectData = [
         type: "Food Service",
         year: "2024",
         title: "FreshEat Kitchen",
+        category: "Apps",
         para: "A fast-food management system featuring a dynamic menu and real-time ordering for a local kitchen business.",
         buttons: [
             { text: "Live Site", link: "https://fresh-heat-kitchen.netlify.app", variant: "Primary", icon: "visibility" },
             { text: "GitHub", link: "https://github.com/Mariodc-12/FreshEat-Kitchen", variant: "Outline", icon: "code" },
-        ],
-    },
-    {
-        img: aurelia,
-        type: "Real Estate / Concept",
-        year: "2026",
-        title: "Aurelia Estates",
-        para: "A concept real estate website with property filters and saved listings, using fictional sample data. Built with Next.js.",
-        buttons: [
-            { text: "Live Site", link: "https://aurelia-estates-gray.vercel.app/", variant: "Primary", icon: "visibility" },
-            { text: "GitHub", link: "https://github.com/Mariodc-12/aurelia-estates", variant: "Outline", icon: "code" },
         ],
     },
 ];

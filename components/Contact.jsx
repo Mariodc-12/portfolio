@@ -8,6 +8,15 @@ const Contact = () => {
 
     const [loading, setLoading] = useState(false)
 
+    async function copyEmail() {
+        try {
+            await navigator.clipboard.writeText(aboutData.mailAdress)
+            toast.success('Email address copied')
+        } catch {
+            toast.error('Could not copy. Select the address and copy it yourself.')
+        }
+    }
+
     const notify = () => toast.success('Message sent successfully!', {
         position: "top-right",
         autoClose: 5000,
@@ -79,6 +88,9 @@ const Contact = () => {
                                     <p className="text-lg font-bold text-slate-900 dark:text-white">{aboutData.mailAdress}</p>
                                 </div>
                             </a>
+                            <button type="button" onClick={copyEmail} className="text-sm font-semibold text-primary hover:underline cursor-pointer">
+                                Copy email address
+                            </button>
                             <div className="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-surface-dark border border-slate-100 dark:border-slate-700">
                                 <div className="w-12 h-12 rounded-full bg-purple-50 dark:bg-purple-900/20 text-purple-600 flex items-center justify-center">
                                     <IconMapper iconName="share" />
